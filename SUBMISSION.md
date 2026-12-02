@@ -1,6 +1,6 @@
 # Submission: Ajaia Docs
 
-**Live product:** _<add your Vercel URL here>_
+**Live product:** https://ajaia-docs-eosin-eta.vercel.app
 **Source repository:** https://github.com/slackneveda/ajaia-docs
 **Walkthrough video:** in [`VIDEO_URL.txt`](VIDEO_URL.txt)
 

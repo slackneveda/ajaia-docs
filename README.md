@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: create and format documents in the browser, import files, share them with teammates as **editors** or **viewers**, and pick up where you left off. All data is stored in Postgres.
 
-**Live demo:** _<add your Vercel URL here>_ · **Source:** https://github.com/slackneveda/ajaia-docs · **Walkthrough video:** see [`VIDEO_URL.txt`](VIDEO_URL.txt)
+**Live demo:** https://ajaia-docs-eosin-eta.vercel.app · **Source:** https://github.com/slackneveda/ajaia-docs · **Walkthrough video:** see [`VIDEO_URL.txt`](VIDEO_URL.txt)
 
 ---
 
