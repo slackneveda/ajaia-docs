@@ -50,6 +50,17 @@ Browser (React 19 + TipTap)                 Next.js server (Node runtime)       
 - **Uploads:** checks size from `Content-Length` and again after reading, plus an extension allow-list, a ZIP magic-byte check for `.docx`, and binary detection for text files.
 - **Known gap:** `/api/users` lists every account so the share dialog can suggest people. That's fine for three seeded users, but a real organisation directory would need to be scoped.
 
+## Deployment and verification
+
+- **Hosting:** Vercel (Next.js) and Neon serverless Postgres, both on free tiers. `DATABASE_URL` and `SESSION_SECRET` are the only configuration. The schema and demo users are created on the first request.
+- **Runtime parity:** `engines.node` is pinned to `22.x`, the same major version as local development. Server-only dependencies are checked to load under the production runtime. A `sanitize-html` release that loaded an ES-module-only dependency with `require()` crashed production while passing locally, so it is pinned to 2.17.
+- **Verification layers:**
+  - 16 unit tests against an in-memory Postgres
+  - type check and production build
+  - a 37-check HTTP smoke test (`scripts/e2e/api-smoke.sh`)
+  - a 9-check headless-Chrome UI test (`scripts/e2e/ui-check.mjs`), which also fails on console errors or hydration warnings
+  - a self-cleaning check against the live deployment
+
 ## What I deliberately did not build
 
 - **Real-time co-editing (CRDT/Yjs, presence cursors).** This is the biggest-ticket item. Doing it properly needs a WebSocket or hosted sync service, which doesn't fit the timebox or a free serverless deployment. Conflict detection gives safety without the complexity.
@@ -62,5 +73,5 @@ Browser (React 19 + TipTap)                 Next.js server (Node runtime)       
 1. **Version history.** Snapshot content into a `document_versions` table on each save (throttled), with a side panel to preview and restore. The `version` column is already there.
 2. **Presence indicators.** Poll every ~10 s (or use SSE) to show "Bob is viewing" and, on 409, offer a diff of the two versions.
 3. **Attachments.** Keep the original uploaded file (Vercel Blob or S3) linked to the document.
-4. **End-to-end tests.** A Playwright test for the two-browser share flow.
+4. **End-to-end tests in CI.** Port the scripted browser check to Playwright, add a two-browser share flow, and run it on every pull request.
 5. **Migrations.** Move from bootstrap DDL to `drizzle-kit` migrations, and add rate limiting on login.

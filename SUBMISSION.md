@@ -27,8 +27,8 @@ All passwords are **`demo1234`**. The sign-in page also has one-click buttons.
 | --- | --- |
 | Source code | `src/` (app, components, lib), `tests/`, `scripts/` and config files at the root |
 | README with local setup and run instructions | [`README.md`](README.md) |
-| Architecture note | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| AI workflow note | [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md) |
+| Architecture note | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/ARCHITECTURE.pdf`](docs/ARCHITECTURE.pdf) |
+| AI workflow note | [`docs/AI_WORKFLOW.md`](docs/AI_WORKFLOW.md) and [`docs/AI_WORKFLOW.pdf`](docs/AI_WORKFLOW.pdf) |
 | This file | `SUBMISSION.md` |
 | Walkthrough video URL | [`VIDEO_URL.txt`](VIDEO_URL.txt) |
 | Automated tests (16) | `tests/documents.test.ts`, `tests/importer.test.ts` (run with `npm test`) |

@@ -7,7 +7,7 @@
 
 ## Where AI materially sped things up
 
-- **Boilerplate across many surfaces:** route handlers, zod schemas, the Drizzle schema, the Tailwind UI components, the toolbar's ~20 buttons, and the share dialog. This is where most of the hours went saved.
+- **Boilerplate across many surfaces:** route handlers, zod schemas, the Drizzle schema, the Tailwind UI components, the toolbar's ~20 buttons, and the share dialog. This is where most of the time was saved.
 - **Test scaffolding:** the in-memory Postgres test harness and a table of access-control cases.
 - **A dependency-free `.docx` fixture:** a ~60-line ZIP writer that generates a real Word file for the import test and for `samples/project-brief.docx`. This avoided committing opaque binaries or importing a transitive dependency.
 - **Documentation drafts.** I then edited them for accuracy against the actual code.
@@ -25,6 +25,7 @@
 | Return 403 for documents the user can't access | **Changed to 404** when the user has no access at all, so private document IDs can't be probed. 403 is kept for "you can view but not edit". |
 | After a save conflict, the editor stayed editable | **Fixed.** I found this while reviewing a screenshot from the browser test. A user could keep typing into a document that can no longer save, so the editor now locks (and hides the toolbar) once saving is permanently halted. |
 | Loose `Record<string, unknown>` type for the update patch | **Tightened** to an explicit type after the type checker flagged the `version + 1` SQL expression. |
+| Installed the newest `sanitize-html` (2.18) | **Pinned to 2.17 and pinned Node 22.** It passed every local check but broke production: after sign-in, every page returned 500. Version 2.18 loads an ES-module-only parser with `require()`. That works on my Node 22.17 but throws `ERR_REQUIRE_ESM` on Vercel's older runtime. I diagnosed it in three steps: comparing working and failing routes, reading the build's file traces, and reproducing the crash locally with Node 20 module rules (`--no-experimental-require-module`). The lesson: a "latest version" suggestion must be checked against the runtime the code will actually run on, not only the dev machine. |
 
 ## How I verified correctness, UX and reliability
 
@@ -45,6 +46,7 @@
   - fail on any console error or hydration warning
 
   It also produced the screenshots in `docs/screenshots/`.
+- **Production check on the live Vercel + Neon deployment (20 checks):** sign-in for all three accounts; create, save and reopen with formatting; sanitization; 409 on a stale save; the editor/viewer/stranger permission matrix; and `.docx`/`.md` import with unsupported types rejected. The check deletes everything it creates, so reviewers start with clean demo accounts.
 - **Manual two-browser walkthrough:** Alice in a normal window and Bob in a private window, checking:
   - the owned/shared tabs
   - role changes taking effect on reload
@@ -52,4 +54,4 @@
   - keyboard shortcuts
   - print preview
   - mobile width
-- **Reading the code critically:** I treated AI output as a draft from a fast junior collaborator. I read every diff that touches persistence, auth or access control before accepting it. Both real bugs listed above were caught this way.
+- **Reading the code critically:** I treated AI output as a draft from a fast junior collaborator. I read every diff that touches persistence, auth or access control before accepting it. The `cn()` server/client bug and the autosave data-loss bug were caught that way. The locked-editor gap and the production crash were caught by the browser and production checks. Each layer of verification caught something the others missed.
