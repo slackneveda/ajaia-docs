@@ -1,0 +1,6 @@
+Customer interview notes
+
+Spoke with three team leads about how they share drafts today.
+Most of them email attachments back and forth.
+
+Main pain points: version confusion, no clear owner, and formatting lost when copying between tools.
