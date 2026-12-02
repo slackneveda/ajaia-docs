@@ -14,7 +14,7 @@ async function expectStatus(p: Promise<unknown>, status: number) {
 describe("file import", () => {
   it("turns plain text into paragraphs and escapes HTML", () => {
     expect(textToHtml("Hello <b>world</b>\nline two\n\nSecond para")).toBe(
-      "<p>Hello &lt;b&gt;world&lt;/b&gt;<br />line two</p><p>Second para</p>".replace("<br />", "<br>"),
+      "<p>Hello &lt;b&gt;world&lt;/b&gt;<br>line two</p><p>Second para</p>",
     );
   });
 
