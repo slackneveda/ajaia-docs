@@ -1,7 +1,9 @@
 # Submission: Ajaia Docs
 
 **Live product:** https://ajaia-docs-eosin-eta.vercel.app
+**Sign-in page:** https://ajaia-docs-eosin-eta.vercel.app/login
 **Source repository:** https://github.com/slackneveda/ajaia-docs
+**Submission folder (Google Drive):** https://drive.google.com/drive/folders/1FBQ8krLztqTRC4inbuXwZBIoOvqOX6gj?usp=sharing
 **Walkthrough video:** in [`VIDEO_URL.txt`](VIDEO_URL.txt)
 
 ## Test accounts
