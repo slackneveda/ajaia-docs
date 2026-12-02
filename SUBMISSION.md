@@ -1,7 +1,7 @@
 # Submission: Ajaia Docs
 
 **Live product:** _<add your Vercel URL here>_
-**Source repository:** _<add your GitHub URL here>_
+**Source repository:** https://github.com/slackneveda/ajaia-docs
 **Walkthrough video:** in [`VIDEO_URL.txt`](VIDEO_URL.txt)
 
 ## Test accounts
