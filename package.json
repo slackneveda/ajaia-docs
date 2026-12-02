@@ -4,7 +4,7 @@
   "private": true,
   "description": "A lightweight collaborative document editor: rich-text editing, file import, sharing with roles, and Postgres persistence.",
   "engines": {
-    "node": ">=20.9"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "next dev",
@@ -29,7 +29,7 @@
     "next": "15.5.29",
     "react": "19.1.1",
     "react-dom": "19.1.1",
-    "sanitize-html": "2.18.2",
+    "sanitize-html": "2.17.0",
     "server-only": "^0.0.1",
     "turndown": "7.2.5",
     "zod": "3.25.76"
